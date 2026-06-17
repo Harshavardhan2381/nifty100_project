@@ -1,0 +1,16 @@
+.venv/
+
+__pycache__/
+
+*.pyc
+
+.ipynb_checkpoints/
+
+nifty100.db
+
+data/output/
+
+.pytest_cache/
+
+.DS_Store
+
