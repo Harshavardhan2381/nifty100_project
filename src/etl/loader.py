@@ -8,10 +8,11 @@ load_dotenv()
 CORE_PATH = Path(os.getenv("RAW_CORE"))
 SUPP_PATH = Path(os.getenv("RAW_SUPPLEMENTARY"))
 
-
 def load_excel(file_path):
-    return pd.read_excel(file_path)
-
+    return pd.read_excel(
+        file_path,
+        header=1
+    )
 
 def load_core_files():
     files = list(CORE_PATH.glob("*.xlsx"))
