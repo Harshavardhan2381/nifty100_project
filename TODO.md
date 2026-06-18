@@ -14,4 +14,3 @@
 
 ## Day 2 prerequisites
 - [ ] Copy/verify provided Excel datasets into `data/raw/core/` and `data/raw/supplementary/`
-
