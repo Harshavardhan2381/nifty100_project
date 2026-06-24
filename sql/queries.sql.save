@@ -1,0 +1,6 @@
+SELECT
+    company_name,
+    market_cap
+FROM companies
+ORDER BY market_cap DESC
+LIMIT 10;

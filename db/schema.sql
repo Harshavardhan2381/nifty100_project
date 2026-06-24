@@ -1,0 +1,173 @@
+PRAGMA foreign_keys = ON;
+
+-- Companies master data
+CREATE TABLE companies(
+    id TEXT PRIMARY KEY,
+    company_name TEXT,
+    current_price REAL,
+    market_cap REAL,
+    stock_pe REAL,
+    dividend_yield REAL,
+    roce_percentage REAL,
+    roe_percentage REAL
+);
+
+-- Profit & Loss by year
+CREATE TABLE profitandloss(
+    id INTEGER PRIMARY KEY,
+    company_id TEXT,
+    year TEXT,
+    sales REAL,
+    expenses REAL,
+    operating_profit REAL,
+    opm_percentage REAL,
+    other_income REAL,
+    interest REAL,
+    depreciation REAL,
+    profit_before_tax REAL,
+    tax_percentage REAL,
+    net_profit REAL,
+    eps REAL,
+    dividend_payout REAL,
+
+    FOREIGN KEY(company_id)
+    REFERENCES companies(id)
+);
+
+-- Balance Sheet by year
+CREATE TABLE balancesheet(
+    id INTEGER PRIMARY KEY,
+    company_id TEXT,
+    year TEXT,
+    equity_capital REAL,
+    reserves REAL,
+    borrowings REAL,
+    other_liabilities REAL,
+    total_liabilities REAL,
+    fixed_assets REAL,
+    cwip REAL,
+    investments REAL,
+    other_asset REAL,
+    total_assets REAL,
+
+    FOREIGN KEY(company_id)
+    REFERENCES companies(id)
+);
+
+-- Cash Flow by year
+CREATE TABLE cashflow(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    year TEXT,
+    operating_activity REAL,
+    investing_activity REAL,
+    financing_activity REAL,
+    net_cash_flow REAL,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+-- Analytics / derived datasets (no FK requirements specified)
+CREATE TABLE analysis(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    year TEXT,
+    summary TEXT,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+CREATE TABLE documents(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    year TEXT,
+    document_type TEXT,
+    url TEXT,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+CREATE TABLE prosandcons(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    year TEXT,
+    pros TEXT,
+    cons TEXT,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+CREATE TABLE financial_ratios(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    year TEXT,
+    pe REAL,
+    pb REAL,
+    roe REAL,
+    roce REAL,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+-- Stock prices time series
+CREATE TABLE stock_prices(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    date TEXT,
+    open REAL,
+    high REAL,
+    low REAL,
+    close REAL,
+    volume INTEGER,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+-- Sector mapping
+CREATE TABLE sectors(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    sector TEXT,
+    sub_sector TEXT,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+-- Peer group mapping
+CREATE TABLE peer_groups(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    peer_company_id TEXT,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+
+    FOREIGN KEY(peer_company_id)
+        REFERENCES companies(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
