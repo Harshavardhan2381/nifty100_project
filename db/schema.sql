@@ -124,6 +124,43 @@ CREATE TABLE financial_ratios(
         ON DELETE CASCADE
 );
 
+CREATE TABLE derived_ratios(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT,
+    year TEXT,
+
+    debt_equity REAL,
+    net_margin REAL,
+    operating_margin REAL,
+    roe REAL,
+    asset_turnover REAL,
+    interest_coverage REAL,
+    eps_growth REAL,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+);
+
+-- Growth metrics (YoY & CAGR)
+CREATE TABLE growth_metrics(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    company_id TEXT,
+    year TEXT,
+
+    sales_yoy REAL,
+    profit_yoy REAL,
+    eps_yoy REAL,
+
+    sales_cagr REAL,
+    profit_cagr REAL,
+    eps_cagr REAL,
+
+    FOREIGN KEY(company_id)
+        REFERENCES companies(id)
+);
+
+
 -- Stock prices time series
 CREATE TABLE stock_prices(
     id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -12,11 +12,12 @@
 - [x] Step 9: Implement DQ-11 URL Validation (conditionally skipped if supplementary URL table missing)
 - [x] Step 10: Implement DQ-12 Coverage
 - [x] Step 11: Implement DQ-13 Missing Critical Fields
-- [ ] Step 12: Implement DQ-14 Duplicate Stock Prices (company_id,date) severity CRITICAL
-- [ ] Step 13: Implement DQ-15 Sector Mapping severity WARNING
-- [ ] Step 14: Implement DQ-16 Peer Group Exists severity WARNING
+- [x] Step 12: Implement DQ-14 Duplicate Stock Prices (company_id,date) severity CRITICAL
+- [x] Step 13: Implement DQ-15 Sector Mapping severity WARNING
+- [x] Step 14: Implement DQ-16 Peer Group Exists severity WARNING
 
-- [ ] Step 15: Save output + verify by running `pytest -q` and checking `data/output/validation_failures.csv`
+- [x] Step 15: Save output + verify by running `pytest -q` and checking `data/output/validation_failures.csv`
+
 
 ## Sprint 1 (Day 7 EDA / reporting)
 
@@ -25,4 +26,25 @@
 - [x] Create `reports/sprint1_retrospective.md`
 - [x] Create `sql/exploratory_queries.sql`
 - [x] Create `reports/sprint1_signoff.md`
+
+## Day 08 — Ratio Engine
+
+- [x] Step 0: Create `src/analytics/` folder
+- [x] Step 1: Update `db/schema.sql` to add `derived_ratios` table
+- [x] Step 2: Implement `src/analytics/ratio_engine.py` (compute ratios + eps_growth + insert into DB)
+- [x] Step 3: Implement `data/output/ratio_audit.csv` generation
+- [x] Step 4: Run rebuild + load + ratio engine
+- [x] Step 5: Run validation SQL queries (count, top ROE/net_margin, lowest debt_equity)
+
+## Day 09 — Growth Metrics (YoY & CAGR)
+
+- [x] Step 1: Update `db/schema.sql` to add `growth_metrics` table
+- [x] Step 2: Create `src/analytics/growth_metrics.py`
+- [x] Step 3-8: Load, clean, compute YoY/CAGR, reject invalid rows, insert into SQLite (clearing first)
+- [x] Step 9: Generate `data/output/growth_audit.csv`
+- [x] Step 10: Validation SQL queries (row count + top YoY + highest CAGR)
+
+
+
+
 
