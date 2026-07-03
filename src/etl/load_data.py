@@ -151,7 +151,13 @@ def main() -> None:
     # Supplementary tables
     load_fk_table("financial_ratios", financial_ratios, "company_id")
     load_fk_table("stock_prices", stock_prices, "company_id")
+
+    # sectors.xlsx uses `broad_sector`; DB schema expects `sector`
+    if "broad_sector" in sectors.columns and "sector" not in sectors.columns:
+        sectors = sectors.rename(columns={"broad_sector": "sector"})
+
     load_fk_table("sectors", sectors, "company_id")
+
 
 
     # peer_groups has 2 FKs: company_id and peer_company_id

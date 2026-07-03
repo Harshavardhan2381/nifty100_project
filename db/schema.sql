@@ -208,3 +208,54 @@ CREATE TABLE peer_groups(
         ON DELETE CASCADE
 );
 
+
+-- Sector Benchmark
+CREATE TABLE sector_benchmark(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    company_id TEXT,
+    sector TEXT,
+    year TEXT,
+
+    company_roe REAL,
+    sector_avg_roe REAL,
+
+    company_roce REAL,
+    sector_avg_roce REAL,
+
+
+    company_net_margin REAL,
+    sector_avg_net_margin REAL,
+
+    company_debt_equity REAL,
+    sector_avg_debt_equity REAL,
+
+    roe_rank INTEGER,
+    roce_rank INTEGER,
+    margin_rank INTEGER,
+
+    FOREIGN KEY(company_id)
+    REFERENCES companies(id)
+);
+
+-- Company ranking output
+CREATE TABLE company_rankings(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    company_id TEXT,
+    year TEXT,
+
+    overall_score REAL,
+
+    overall_rank INTEGER,
+    sector_rank INTEGER,
+
+    roe_score REAL,
+    growth_score REAL,
+    profitability_score REAL,
+    leverage_score REAL,
+
+    FOREIGN KEY(company_id)
+    REFERENCES companies(id)
+);
+
