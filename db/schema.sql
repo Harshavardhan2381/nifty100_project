@@ -109,20 +109,43 @@ CREATE TABLE prosandcons(
         ON DELETE CASCADE
 );
 
+-- Consolidated KPI table
 CREATE TABLE financial_ratios(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     company_id TEXT,
     year TEXT,
-    pe REAL,
-    pb REAL,
-    roe REAL,
-    roce REAL,
+
+    net_profit_margin_pct REAL,
+    operating_profit_margin_pct REAL,
+    return_on_equity_pct REAL,
+    return_on_capital_employed_pct REAL,
+    return_on_assets_pct REAL,
+
+    debt_to_equity REAL,
+    interest_coverage REAL,
+    asset_turnover REAL,
+
+    free_cash_flow_cr REAL,
+    capex_cr REAL,
+    cash_from_operations_cr REAL,
+    total_debt_cr REAL,
+
+    earnings_per_share REAL,
+    book_value_per_share REAL,
+    dividend_payout_ratio_pct REAL,
+
+    revenue_cagr_5yr REAL,
+    pat_cagr_5yr REAL,
+    eps_cagr_5yr REAL,
+
+    composite_quality_score REAL,
 
     FOREIGN KEY(company_id)
         REFERENCES companies(id)
         ON UPDATE CASCADE
         ON DELETE CASCADE
 );
+
 
 CREATE TABLE derived_ratios(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
